@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
+  importFileExtension = ""
+}
+datasource db {
+  provider = "postgresql"
+
+}
+
+enum Role {
+  ADMIN
+  COMMUNITY_MANAGER
+  USER
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  DONE
+  CANCELLED
+}
+
+enum ReportStatus {
+  PENDING
+  VALIDATED
+  REJECTED
+}
+
+enum ConventionStatus {
+  DRAFT
+  ACTIVE
+  EXPIRED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+
+  managedCommunity   Community?    @relation("CommunityManager", fields: [managedCommunityId], references: [id])
+  managedCommunityId String?
+  registrations      Registration[]
+}
+
+model Community {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String
+  domain      String?
+  logoUrl     String?
+  contactEmail String?
+  createdAt   DateTime @default(now())
+
+  managers    User[]       @relation("CommunityManager")
+  events      Event[]
+  conventions Convention[]
+}
+
+model Event {
+  id          String      @id @default(uuid())
+  title       String
+  description String
+  location    String
+  startsAt    DateTime
+  endsAt      DateTime?
+  status      EventStatus @default(DRAFT)
+  capacity    Int?
+  youthReached Int         @default(0)
+  createdAt   DateTime    @default(now())
+
+  community   Community      @relation(fields: [communityId], references: [id])
+  communityId String
+  registrations Registration[]
+  report      Report?
+}
+
+model Registration {
+  id         String   @id @default(uuid())
+  attended   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  user    User   @relation(fields: [userId], references: [id])
+  userId  String
+  event   Event  @relation(fields: [eventId], references: [id])
+  eventId String
+
+  @@unique([userId, eventId])
+}
+
+model Report {
+  id          String       @id @default(uuid())
+  content     String
+  aiSummary   String?
+  keyPoints   String[]
+  participantsCount Int      @default(0)
+  status      ReportStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  validatedAt DateTime?
+
+  event   Event  @relation(fields: [eventId], references: [id])
+  eventId String @unique
+}
+
+model Convention {
+  id          String           @id @default(uuid())
+  title       String
+  partner     String
+  description String?
+  signedAt    DateTime
+  expiresAt   DateTime?
+  status      ConventionStatus @default(ACTIVE)
+  documentUrl String?
+  createdAt   DateTime         @default(now())
+
+  community   Community @relation(fields: [communityId], references: [id])
+  communityId String
+}
