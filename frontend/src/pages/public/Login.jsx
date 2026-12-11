@@ -11,6 +11,7 @@ export default function Login() {
 
   const submit = async (e) => {
     e.preventDefault();
+    setError('');
     try {
       const user = await login(email, password);
       navigate(user.role === 'ADMIN' ? '/admin' : '/');
@@ -20,12 +21,21 @@ export default function Login() {
   };
 
   return (
-    <form onSubmit={submit} style={{ maxWidth: 360, margin: '40px auto', display: 'grid', gap: 12 }}>
-      <h2>Connexion</h2>
-      <input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input type="password" placeholder="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} />
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
-      <button type="submit">Se connecter</button>
-    </form>
+    <main className='container'>
+      <form onSubmit={submit} className='card card-pad form auth-card'>
+        <h2>Connexion</h2>
+        <p className='hint'>Connectez-vous pour accéder à votre espace.</p>
+        <div className='field'>
+          <label>Email</label>
+          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </div>
+        <div className='field'>
+          <label>Mot de passe</label>
+          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </div>
+        {error && <p className='error'>{error}</p>}
+        <button type='submit' className='btn btn-primary'>Se connecter</button>
+      </form>
+    </main>
   );
 }
