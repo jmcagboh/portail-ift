@@ -17,6 +17,17 @@ async function main() {
       passwordHash: await bcrypt.hash('Admin1234!', 10),
     },
   });
+
+  await prisma.user.upsert({
+    where: { email: 'manager@ift.tg' },
+    update: {},
+    create: {
+      email: 'manager@ift.tg',
+      fullName: 'Responsable communauté',
+      role: 'COMMUNITY_MANAGER',
+      passwordHash: await bcrypt.hash('Manager1234!', 10),
+    },
+  });
 }
 
 main().finally(() => prisma.$disconnect());

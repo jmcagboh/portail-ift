@@ -14,8 +14,12 @@ export default function Navbar() {
           <NavLink to='/' end className={cls}>Accueil</NavLink>
           <NavLink to='/communautes' className={cls}>Communautés</NavLink>
           <NavLink to='/evenements' className={cls}>Événements</NavLink>
+          <NavLink to='/comptes-rendus' className={cls}>Comptes rendus</NavLink>
           {user?.role === 'ADMIN' && (
             <NavLink to='/admin' className={cls}>Administration</NavLink>
+          )}
+          {user?.role === 'COMMUNITY_MANAGER' && (
+            <NavLink to='/admin/comptes-rendus' className={cls}>Mon espace</NavLink>
           )}
         </nav>
         <span className='spacer' />

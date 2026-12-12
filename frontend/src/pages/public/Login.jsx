@@ -14,7 +14,9 @@ export default function Login() {
     setError('');
     try {
       const user = await login(email, password);
-      navigate(user.role === 'ADMIN' ? '/admin' : '/');
+      if (user.role === 'ADMIN') navigate('/admin');
+      else if (user.role === 'COMMUNITY_MANAGER') navigate('/admin/comptes-rendus');
+      else navigate('/');
     } catch {
       setError('Email ou mot de passe incorrect');
     }

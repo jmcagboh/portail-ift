@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, CalendarDays, Users, GraduationCap } from 'lucide-react';
+import { Building2, CalendarDays, Users, GraduationCap, FileText } from 'lucide-react';
 import api from '../../api/client';
 
 export default function Dashboard() {
   const [communities, setCommunities] = useState([]);
   const [events, setEvents] = useState([]);
+  const [pending, setPending] = useState(0);
 
   useEffect(() => {
     api.get('/communities').then((res) => setCommunities(res.data));
     api.get('/events').then((res) => setEvents(res.data));
+    api.get('/reports/pending').then((res) => setPending(res.data.length));
   }, []);
 
   const participants = events.reduce((sum, e) => sum + e._count.registrations, 0);
@@ -17,8 +19,8 @@ export default function Dashboard() {
 
   return (
     <main className='container page'>
-      <h1 className='page-title'>Tableau de bord d'impact</h1>
-      <p className='page-sub'>Vue d'ensemble de l'activité des communautés.</p>
+      <h1 className='page-title'>Tableau de bord d’impact</h1>
+      <p className='page-sub'>Vue d’ensemble de l’activité des communautés.</p>
 
       <div className='stats'>
         <div className='stat tone-violet'>
@@ -42,6 +44,9 @@ export default function Dashboard() {
       <div className='actions'>
         <Link to='/admin/communautes' className='btn btn-primary btn-icon'><Building2 size={16} /> Gérer les communautés</Link>
         <Link to='/admin/evenements' className='btn btn-ghost btn-icon'><CalendarDays size={16} /> Gérer les événements</Link>
+        <Link to='/admin/comptes-rendus' className='btn btn-ghost btn-icon'>
+          <FileText size={16} /> Comptes rendus{pending > 0 ? ` (${pending} à valider)` : ''}
+        </Link>
       </div>
     </main>
   );
