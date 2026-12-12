@@ -195,3 +195,6 @@ main { animation: page-in .45s ease both; }
 .btn-success { background: #d1fae5; color: #047857; }
 .pending-item { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
 .pending-item:last-child { border-bottom: 0; }
+.badge-green { background: #d1fae5; color: #047857; }
+.badge-orange { background: #fef3c7; color: #b45309; }
+.badge-gray { background: #e5e7eb; color: #4b5563; }

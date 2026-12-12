@@ -15,6 +15,7 @@ export default function Navbar() {
           <NavLink to='/communautes' className={cls}>Communautés</NavLink>
           <NavLink to='/evenements' className={cls}>Événements</NavLink>
           <NavLink to='/comptes-rendus' className={cls}>Comptes rendus</NavLink>
+          <NavLink to='/conventions' className={cls}>Conventions</NavLink>
           {user?.role === 'ADMIN' && (
             <NavLink to='/admin' className={cls}>Administration</NavLink>
           )}
