@@ -22,7 +22,7 @@ export class ReportsController {
 
   @Post()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles('ADMIN', 'COMMUNITY_MANAGER')
+  @Roles('ADMIN', 'COMMUNITY_MANAGER', 'GESTIONNAIRE')
   create(@Body() body: any) {
     return this.service.create(body);
   }

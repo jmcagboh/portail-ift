@@ -8,7 +8,7 @@ export default function Navbar() {
     <header className='navbar'>
       <div className='container navbar-inner'>
         <Link to='/' className='brand'>
-          <span className='brand-dot'>IFT</span> Portail des communautés
+          <img src='/favicon.svg' alt='' className='brand-logo' /> Portail des communautés
         </Link>
         <nav className='nav-links'>
           <NavLink to='/' end className={cls}>Accueil</NavLink>
@@ -18,6 +18,9 @@ export default function Navbar() {
           <NavLink to='/conventions' className={cls}>Conventions</NavLink>
           {user?.role === 'ADMIN' && (
             <NavLink to='/admin' className={cls}>Administration</NavLink>
+          )}
+          {user?.role === 'GESTIONNAIRE' && (
+            <NavLink to='/admin/participants' className={cls}>Mon espace</NavLink>
           )}
           {user?.role === 'COMMUNITY_MANAGER' && (
             <NavLink to='/admin/comptes-rendus' className={cls}>Mon espace</NavLink>

@@ -6,28 +6,18 @@ import * as bcrypt from 'bcrypt';
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
-async function main() {
+async function account(email: string, fullName: string, role: any, password: string) {
   await prisma.user.upsert({
-    where: { email: 'admin@ift.tg' },
+    where: { email },
     update: {},
-    create: {
-      email: 'admin@ift.tg',
-      fullName: 'Administrateur IFT',
-      role: 'ADMIN',
-      passwordHash: await bcrypt.hash('Admin1234!', 10),
-    },
+    create: { email, fullName, role, passwordHash: await bcrypt.hash(password, 10) },
   });
+}
 
-  await prisma.user.upsert({
-    where: { email: 'manager@ift.tg' },
-    update: {},
-    create: {
-      email: 'manager@ift.tg',
-      fullName: 'Responsable communauté',
-      role: 'COMMUNITY_MANAGER',
-      passwordHash: await bcrypt.hash('Manager1234!', 10),
-    },
-  });
+async function main() {
+  await account('admin@ift.tg', 'Administrateur IFT', 'ADMIN', 'Admin1234!');
+  await account('gestionnaire@ift.tg', 'Gestionnaire IFT', 'GESTIONNAIRE', 'Gestion1234!');
+  await account('manager@ift.tg', 'Responsable communauté', 'COMMUNITY_MANAGER', 'Manager1234!');
 }
 
 main().finally(() => prisma.$disconnect());

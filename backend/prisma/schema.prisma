@@ -1,16 +1,17 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
   moduleFormat = "cjs"
   importFileExtension = ""
 }
+
 datasource db {
   provider = "postgresql"
-
 }
 
 enum Role {
   ADMIN
+  GESTIONNAIRE
   COMMUNITY_MANAGER
   USER
 }
@@ -48,13 +49,13 @@ model User {
 }
 
 model Community {
-  id          String   @id @default(uuid())
-  name        String   @unique
-  description String
-  domain      String?
-  logoUrl     String?
+  id           String   @id @default(uuid())
+  name         String   @unique
+  description  String
+  domain       String?
+  logoUrl      String?
   contactEmail String?
-  createdAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
 
   managers    User[]       @relation("CommunityManager")
   events      Event[]
@@ -62,27 +63,28 @@ model Community {
 }
 
 model Event {
-  id          String      @id @default(uuid())
-  title       String
-  description String
-  location    String
-  startsAt    DateTime
-  endsAt      DateTime?
-  status      EventStatus @default(DRAFT)
-  capacity    Int?
+  id           String      @id @default(uuid())
+  title        String
+  description  String
+  location     String
+  startsAt     DateTime
+  endsAt       DateTime?
+  status       EventStatus @default(DRAFT)
+  capacity     Int?
   youthReached Int         @default(0)
-  createdAt   DateTime    @default(now())
+  createdAt    DateTime    @default(now())
 
-  community   Community      @relation(fields: [communityId], references: [id])
-  communityId String
-  registrations Registration[]
-  report      Report?
+  community         Community          @relation(fields: [communityId], references: [id])
+  communityId       String
+  registrations     Registration[]
+  eventParticipants EventParticipant[]
+  report            Report?
 }
 
 model Registration {
-  id         String   @id @default(uuid())
-  attended   Boolean  @default(false)
-  createdAt  DateTime @default(now())
+  id        String   @id @default(uuid())
+  attended  Boolean  @default(false)
+  createdAt DateTime @default(now())
 
   user    User   @relation(fields: [userId], references: [id])
   userId  String
@@ -92,15 +94,42 @@ model Registration {
   @@unique([userId, eventId])
 }
 
+model Participant {
+  id           String   @id @default(uuid())
+  firstName    String
+  lastName     String
+  email        String?  @unique
+  phone        String?
+  organization String?
+  profession   String?
+  consent      Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  eventParticipants EventParticipant[]
+}
+
+model EventParticipant {
+  id        String   @id @default(uuid())
+  attended  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  event         Event       @relation(fields: [eventId], references: [id])
+  eventId       String
+  participant   Participant @relation(fields: [participantId], references: [id])
+  participantId String
+
+  @@unique([eventId, participantId])
+}
+
 model Report {
-  id          String       @id @default(uuid())
-  content     String
-  aiSummary   String?
-  keyPoints   String[]
-  participantsCount Int      @default(0)
-  status      ReportStatus @default(PENDING)
-  createdAt   DateTime     @default(now())
-  validatedAt DateTime?
+  id                String       @id @default(uuid())
+  content           String
+  aiSummary         String?
+  keyPoints         String[]
+  participantsCount Int          @default(0)
+  status            ReportStatus @default(PENDING)
+  createdAt         DateTime     @default(now())
+  validatedAt       DateTime?
 
   event   Event  @relation(fields: [eventId], references: [id])
   eventId String @unique

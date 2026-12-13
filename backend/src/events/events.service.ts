@@ -1,24 +1,30 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+
+const withCounts = <T extends { _count: { eventParticipants: number } }>(event: T) => ({
+  ...event,
+  _count: { registrations: event._count.eventParticipants },
+});
 
 @Injectable()
 export class EventsService {
   constructor(private prisma: PrismaService) {}
 
-  findAll() {
-    return this.prisma.event.findMany({
-      include: { community: true, _count: { select: { registrations: true } } },
+  async findAll() {
+    const events = await this.prisma.event.findMany({
+      include: { community: true, _count: { select: { eventParticipants: true } } },
       orderBy: { startsAt: 'asc' },
     });
+    return events.map(withCounts);
   }
 
   async findOne(id: string) {
     const event = await this.prisma.event.findUnique({
       where: { id },
-      include: { community: true, _count: { select: { registrations: true } } },
+      include: { community: true, _count: { select: { eventParticipants: true } } },
     });
     if (!event) throw new NotFoundException('Événement introuvable');
-    return event;
+    return withCounts(event);
   }
 
   create(data: {
@@ -44,37 +50,11 @@ export class EventsService {
 
   async remove(id: string) {
     await this.prisma.$transaction([
+      this.prisma.eventParticipant.deleteMany({ where: { eventId: id } }),
       this.prisma.registration.deleteMany({ where: { eventId: id } }),
       this.prisma.report.deleteMany({ where: { eventId: id } }),
       this.prisma.event.delete({ where: { id } }),
     ]);
     return { deleted: true };
-  }
-
-  async register(eventId: string, userId: string) {
-    const event = await this.prisma.event.findUnique({
-      where: { id: eventId },
-      include: { _count: { select: { registrations: true } } },
-    });
-    if (!event) throw new NotFoundException('Événement introuvable');
-    if (event.capacity && event._count.registrations >= event.capacity) {
-      throw new BadRequestException('Événement complet');
-    }
-    try {
-      return await this.prisma.registration.create({ data: { eventId, userId } });
-    } catch {
-      throw new ConflictException('Déjà inscrit');
-    }
-  }
-
-  unregister(eventId: string, userId: string) {
-    return this.prisma.registration.deleteMany({ where: { eventId, userId } });
-  }
-
-  myRegistrations(userId: string) {
-    return this.prisma.registration.findMany({
-      where: { userId },
-      select: { eventId: true },
-    });
   }
 }

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, CalendarDays, Users, GraduationCap, FileText, Handshake } from 'lucide-react';
+import { Building2, CalendarDays, Users, GraduationCap, FileText, Handshake, UserCog } from 'lucide-react';
 import api from '../../api/client';
+
+const tones = ['violet', 'blue', 'yellow', 'red'];
 
 export default function Dashboard() {
   const [communities, setCommunities] = useState([]);
@@ -22,6 +24,18 @@ export default function Dashboard() {
     (c) => !c.expiresAt || new Date(c.expiresAt) > new Date()
   ).length;
 
+  const perCommunity = communities.map((c) => {
+    const evs = events.filter((e) => e.communityId === c.id);
+    return {
+      id: c.id,
+      name: c.name,
+      events: evs.length,
+      registrations: evs.reduce((sum, e) => sum + e._count.registrations, 0),
+      youth: evs.reduce((sum, e) => sum + (e.youthReached || 0), 0),
+    };
+  });
+  const maxYouth = Math.max(1, ...perCommunity.map((c) => c.youth));
+
   return (
     <main className='container page'>
       <h1 className='page-title'>Tableau de bord d’impact</h1>
@@ -37,7 +51,7 @@ export default function Dashboard() {
           <strong>{events.length}</strong>
         </div>
         <div className='stat tone-yellow'>
-          <div className='stat-head'><Users size={18} /><span>Inscriptions</span></div>
+          <div className='stat-head'><Users size={18} /><span>Participants</span></div>
           <strong>{participants}</strong>
         </div>
         <div className='stat tone-red'>
@@ -50,13 +64,32 @@ export default function Dashboard() {
         </div>
       </div>
 
+      <section className='card card-pad impact-card'>
+        <h3>Impact par communauté</h3>
+        {perCommunity.length === 0 && <p className='muted'>Aucune communauté pour le moment.</p>}
+        {perCommunity.map((c, i) => (
+          <div key={c.id} className={`bar-group tone-${tones[i % tones.length]}`}>
+            <div className='bar-head'>
+              <strong>{c.name}</strong>
+              <span className='muted'>{c.events} événement(s) · {c.registrations} participant(s)</span>
+            </div>
+            <div className='bar-track'>
+              <div className='bar-fill' style={{ '--w': `${(c.youth / maxYouth) * 100}%` }} />
+            </div>
+            <span className='bar-label'><GraduationCap size={14} /> {c.youth} jeunes touchés</span>
+          </div>
+        ))}
+      </section>
+
       <div className='actions'>
-        <Link to='/admin/communautes' className='btn btn-primary btn-icon'><Building2 size={16} /> Gérer les communautés</Link>
-        <Link to='/admin/evenements' className='btn btn-ghost btn-icon'><CalendarDays size={16} /> Gérer les événements</Link>
+        <Link to='/admin/communautes' className='btn btn-primary btn-icon'><Building2 size={16} /> Communautés</Link>
+        <Link to='/admin/evenements' className='btn btn-ghost btn-icon'><CalendarDays size={16} /> Événements</Link>
+        <Link to='/admin/participants' className='btn btn-ghost btn-icon'><Users size={16} /> Participants</Link>
         <Link to='/admin/comptes-rendus' className='btn btn-ghost btn-icon'>
           <FileText size={16} /> Comptes rendus{pending > 0 ? ` (${pending} à valider)` : ''}
         </Link>
-        <Link to='/admin/conventions' className='btn btn-ghost btn-icon'><Handshake size={16} /> Gérer les conventions</Link>
+        <Link to='/admin/conventions' className='btn btn-ghost btn-icon'><Handshake size={16} /> Conventions</Link>
+        <Link to='/admin/utilisateurs' className='btn btn-ghost btn-icon'><UserCog size={16} /> Utilisateurs</Link>
       </div>
     </main>
   );

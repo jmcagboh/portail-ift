@@ -15,6 +15,7 @@ export default function Login() {
     try {
       const user = await login(email, password);
       if (user.role === 'ADMIN') navigate('/admin');
+      else if (user.role === 'GESTIONNAIRE') navigate('/admin/participants');
       else if (user.role === 'COMMUNITY_MANAGER') navigate('/admin/comptes-rendus');
       else navigate('/');
     } catch {
@@ -26,7 +27,7 @@ export default function Login() {
     <main className='container'>
       <form onSubmit={submit} className='card card-pad form auth-card'>
         <h2>Connexion</h2>
-        <p className='hint'>Connectez-vous pour accéder à votre espace.</p>
+        <p className='hint'>Espace réservé aux comptes créés par un administrateur.</p>
         <div className='field'>
           <label>Email</label>
           <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} required />

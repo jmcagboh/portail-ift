@@ -4,6 +4,7 @@ import { Building2, CalendarDays, CalendarClock, FileText, Handshake, Users, Arr
 import api from '../../api/client';
 import Reveal from '../../components/Reveal';
 import CountUp from '../../components/CountUp';
+import NextEvent from '../../components/NextEvent';
 
 const features = [
   { icon: CalendarDays, label: 'Événements', text: 'Un calendrier partagé des rencontres tech de Lomé.', tone: 'blue' },
@@ -49,6 +50,8 @@ export default function Home() {
         </div>
       </section>
 
+      <NextEvent />
+
       <div className='impact'>
         <Reveal>
           <div className='impact-item tone-violet'>
@@ -65,7 +68,7 @@ export default function Home() {
         <Reveal delay={180}>
           <div className='impact-item tone-yellow'>
             <div className='impact-icon'><Users size={24} /></div>
-            <div><strong><CountUp value={stats.registrations} /></strong><span>Inscriptions</span></div>
+            <div><strong><CountUp value={stats.registrations} /></strong><span>Participants</span></div>
           </div>
         </Reveal>
       </div>

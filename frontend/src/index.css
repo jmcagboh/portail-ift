@@ -198,3 +198,45 @@ main { animation: page-in .45s ease both; }
 .badge-green { background: #d1fae5; color: #047857; }
 .badge-orange { background: #fef3c7; color: #b45309; }
 .badge-gray { background: #e5e7eb; color: #4b5563; }
+.brand-logo { width: 34px; height: 34px; border-radius: 10px; display: block; }
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+.next-event { display: grid; gap: 22px; grid-template-columns: 1fr; align-items: center; background: var(--ink); color: #fff; border-radius: 24px; padding: 32px; margin-bottom: 44px; }
+@media (min-width: 860px) { .next-event { grid-template-columns: 1.1fr 1fr; } }
+.next-event h2 { font-size: 1.8rem; margin: 12px 0 14px; }
+.meta-light { display: flex; align-items: center; gap: 8px; opacity: .85; margin-bottom: 6px; }
+.next-link { margin-top: 16px; }
+.countdown-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.cd-box { background: var(--tone); color: var(--ink); border-radius: 14px; padding: 16px 6px; text-align: center; }
+.cd-box.tone-violet { color: #fff; }
+.cd-box strong { display: block; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-box span { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+
+.impact-card { margin-bottom: 28px; display: grid; gap: 20px; }
+.bar-group { display: grid; gap: 6px; }
+.bar-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bar-track { height: 12px; background: #f0eefa; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; width: var(--w); background: var(--tone); border-radius: 999px; animation: bar-grow 1s ease both; }
+@keyframes bar-grow { from { width: 0; } }
+.bar-label { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+
+.footer { background: #fff; border-top: 1px solid var(--line); padding: 28px 0; margin-top: 20px; }
+.footer-inner { display: grid; gap: 18px; }
+@media (min-width: 760px) { .footer-inner { grid-template-columns: 1fr auto; align-items: center; } .footer-credit { grid-column: 1 / -1; } }
+.footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-brand div { display: grid; line-height: 1.3; }
+.footer-brand span { color: var(--muted); font-size: .9rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer-links a { color: var(--muted); font-weight: 600; text-decoration: none; }
+.footer-links a:hover { color: var(--violet-dark); }
+.footer-credit { margin: 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 14px; }
+
+.notfound { text-align: center; padding: 80px 20px; display: grid; justify-items: center; gap: 14px; color: var(--violet-dark); }
+.notfound-code { font-size: 6rem; font-weight: 900; line-height: 1; background: linear-gradient(135deg, var(--violet), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.notfound h2 { color: var(--ink); }
+.notfound p { margin: 0; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 0 4px; }
+.inline-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.inline-form select { flex: 1; min-width: 180px; font: inherit; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.check { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
