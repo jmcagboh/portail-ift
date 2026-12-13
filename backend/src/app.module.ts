@@ -7,6 +7,8 @@ import { EventsModule } from './events/events.module';
 import { ParticipantsModule } from './participants/participants.module';
 import { ReportsModule } from './reports/reports.module';
 import { ConventionsModule } from './conventions/conventions.module';
+import { StatsModule } from './stats/stats.module';
+import { AssistantModule } from './assistant/assistant.module';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { ConventionsModule } from './conventions/conventions.module';
     ParticipantsModule,
     ReportsModule,
     ConventionsModule,
+    StatsModule,
+    AssistantModule,
   ],
 })
 export class AppModule {}
