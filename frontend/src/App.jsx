@@ -11,6 +11,7 @@ import Communities from './pages/public/Communities';
 import Events from './pages/public/Events';
 import Reports from './pages/public/Reports';
 import Conventions from './pages/public/Conventions';
+import Archives from './pages/public/Archives';
 import Login from './pages/public/Login';
 import NotFound from './pages/public/NotFound';
 import Dashboard from './pages/admin/Dashboard';
@@ -20,6 +21,7 @@ import ManageReports from './pages/admin/ManageReports';
 import ManageConventions from './pages/admin/ManageConventions';
 import ManageUsers from './pages/admin/ManageUsers';
 import ManageParticipants from './pages/admin/ManageParticipants';
+import ManageArchives from './pages/admin/ManageArchives';
 
 const admin = ['ADMIN'];
 const staff = ['ADMIN', 'GESTIONNAIRE'];
@@ -48,6 +50,7 @@ export default function App() {
                 <Route path='/evenements' element={<Events />} />
                 <Route path='/comptes-rendus' element={<Reports />} />
                 <Route path='/conventions' element={<Conventions />} />
+                <Route path='/archives' element={<Archives />} />
                 <Route path='/login' element={<Login />} />
                 <Route path='*' element={<NotFound />} />
               </Route>
@@ -58,6 +61,7 @@ export default function App() {
                 <Route path='evenements' element={<ProtectedRoute roles={staff}><ManageEvents /></ProtectedRoute>} />
                 <Route path='participants' element={<ProtectedRoute roles={staff}><ManageParticipants /></ProtectedRoute>} />
                 <Route path='conventions' element={<ProtectedRoute roles={admin}><ManageConventions /></ProtectedRoute>} />
+                <Route path='archives' element={<ProtectedRoute roles={staff}><ManageArchives /></ProtectedRoute>} />
                 <Route path='utilisateurs' element={<ProtectedRoute roles={admin}><ManageUsers /></ProtectedRoute>} />
                 <Route path='comptes-rendus' element={<ProtectedRoute roles={reporters}><ManageReports /></ProtectedRoute>} />
               </Route>

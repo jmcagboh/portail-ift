@@ -49,6 +49,7 @@ model User {
 }
 
 model Community {
+  documents Document[]
   id           String   @id @default(uuid())
   name         String   @unique
   description  String
@@ -63,6 +64,8 @@ model Community {
 }
 
 model Event {
+  registrationOpen Boolean @default(true)
+  documents        Document[]
   id           String      @id @default(uuid())
   title        String
   description  String
@@ -136,6 +139,7 @@ model Report {
 }
 
 model Convention {
+  documents Document[]
   id          String           @id @default(uuid())
   title       String
   partner     String
@@ -148,4 +152,25 @@ model Convention {
 
   community   Community @relation(fields: [communityId], references: [id])
   communityId String
+}
+model Document {
+  id           String      @id @default(uuid())
+  title        String
+  description  String?
+  category     String      @default("Autre")
+  fileName     String
+  mimeType     String
+  size         Int
+  data         Bytes
+  isPublic     Boolean     @default(false)
+  archived     Boolean     @default(false)
+  uploadedBy   String?
+  createdAt    DateTime    @default(now())
+
+  community    Community?  @relation(fields: [communityId], references: [id])
+  communityId  String?
+  event        Event?      @relation(fields: [eventId], references: [id])
+  eventId      String?
+  convention   Convention? @relation(fields: [conventionId], references: [id])
+  conventionId String?
 }

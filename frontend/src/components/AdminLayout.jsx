@@ -6,6 +6,7 @@ import {
   Users,
   FileText,
   Handshake,
+  Archive,
   UserCog,
   LogOut,
   Globe,
@@ -19,6 +20,7 @@ const items = [
   { to: '/admin/participants', label: 'Participants', icon: Users, roles: ['ADMIN', 'GESTIONNAIRE'] },
   { to: '/admin/comptes-rendus', label: 'Comptes rendus', icon: FileText, roles: ['ADMIN', 'GESTIONNAIRE', 'COMMUNITY_MANAGER'] },
   { to: '/admin/conventions', label: 'Conventions', icon: Handshake, roles: ['ADMIN'] },
+  { to: '/admin/archives', label: 'Archives', icon: Archive, roles: ['ADMIN', 'GESTIONNAIRE'] },
   { to: '/admin/utilisateurs', label: 'Utilisateurs', icon: UserCog, roles: ['ADMIN'] },
 ];
 

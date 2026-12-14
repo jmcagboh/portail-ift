@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarDays, MapPin, Users, Search, Clock } from 'lucide-react';
+import { CalendarDays, MapPin, Users, Search, Clock, UserPlus } from 'lucide-react';
 import api from '../../api/client';
 import Reveal from '../../components/Reveal';
+import SignupModal from '../../components/SignupModal';
 import { SkeletonGrid } from '../../components/Skeletons';
+import { useToast } from '../../components/Toast';
 
 const tones = ['violet', 'blue', 'yellow', 'red'];
 
@@ -24,17 +26,27 @@ const countdown = (value) => {
   return `Dans ${days} jours`;
 };
 
+const closedReason = (ev) => {
+  if (new Date(ev.startsAt) < new Date()) return 'Événement terminé';
+  if (!ev.registrationOpen) return 'Inscriptions fermées';
+  if (ev.capacity && ev._count.registrations >= ev.capacity) return 'Événement complet';
+  return null;
+};
+
 export default function Events() {
+  const toast = useToast();
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [community, setCommunity] = useState('all');
+  const [signing, setSigning] = useState(null);
 
-  useEffect(() => {
+  const load = () =>
     api.get('/events')
       .then((res) => setEvents(res.data))
       .finally(() => setLoading(false));
-  }, []);
+
+  useEffect(() => { load(); }, []);
 
   const communities = useMemo(() => {
     const map = new Map();
@@ -53,7 +65,7 @@ export default function Events() {
   return (
     <main className='container page'>
       <h1 className='page-title'>Événements</h1>
-      <p className='page-sub'>Les événements organisés par les communautés tech de Lomé.</p>
+      <p className='page-sub'>Les événements organisés par les communautés tech de Lomé. Inscrivez-vous en quelques secondes, sans créer de compte.</p>
 
       <div className='toolbar'>
         <div className='search'>
@@ -72,28 +84,50 @@ export default function Events() {
       {!loading && filtered.length === 0 && <p className='empty'>Aucun événement trouvé.</p>}
 
       <div className='grid'>
-        {filtered.map((ev, i) => (
-          <Reveal key={ev.id} delay={(i % 3) * 80}>
-            <article className={`card event-card tone-${tones[i % tones.length]}`}>
-              <div className='card-bar' />
-              <div className='card-body'>
-                <div className='badge-row'>
-                  <span className='badge'>{ev.community?.name}</span>
-                  <span className='countdown'><Clock size={14} /> {countdown(ev.startsAt)}</span>
+        {filtered.map((ev, i) => {
+          const closed = closedReason(ev);
+          return (
+            <Reveal key={ev.id} delay={(i % 3) * 80}>
+              <article className={`card event-card tone-${tones[i % tones.length]}`}>
+                <div className='card-bar' />
+                <div className='card-body'>
+                  <div className='badge-row'>
+                    <span className='badge'>{ev.community?.name}</span>
+                    <span className='countdown'><Clock size={14} /> {countdown(ev.startsAt)}</span>
+                  </div>
+                  <h3>{ev.title}</h3>
+                  <p className='muted'>{ev.description}</p>
+                  <div className='meta'><CalendarDays size={16} /> {formatDate(ev.startsAt)}</div>
+                  <div className='meta'><MapPin size={16} /> {ev.location}</div>
+                  <div className='meta'>
+                    <Users size={16} /> {ev._count.registrations} participant(s)
+                    {ev.capacity ? ` sur ${ev.capacity} places` : ''}
+                  </div>
+                  {closed ? (
+                    <p className='closed'>{closed}</p>
+                  ) : (
+                    <button className='btn btn-primary btn-icon' onClick={() => setSigning(ev)}>
+                      <UserPlus size={16} /> Je m’inscris
+                    </button>
+                  )}
                 </div>
-                <h3>{ev.title}</h3>
-                <p className='muted'>{ev.description}</p>
-                <div className='meta'><CalendarDays size={16} /> {formatDate(ev.startsAt)}</div>
-                <div className='meta'><MapPin size={16} /> {ev.location}</div>
-                <div className='meta'>
-                  <Users size={16} /> {ev._count.registrations} participant(s)
-                  {ev.capacity ? ` sur ${ev.capacity} places` : ''}
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
+
+      {signing && (
+        <SignupModal
+          event={signing}
+          onClose={() => setSigning(null)}
+          onDone={() => {
+            setSigning(null);
+            toast.success('Inscription enregistrée, à bientôt !');
+            load();
+          }}
+        />
+      )}
     </main>
   );
 }

@@ -30,7 +30,7 @@ export default function Splash({ children }) {
               <span className='sb sb-yellow' />
               <span className='sb sb-red' />
             </div>
-            <div className='splash-logo'>IFT</div>
+            <img src='/favicon.svg' alt='' className='splash-mark' />
             <h1>Portail des communautés</h1>
             <p>Institut français du Togo · Lomé</p>
             <div className='splash-bar'><span /></div>
