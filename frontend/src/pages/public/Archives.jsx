@@ -7,7 +7,7 @@ import { SkeletonGrid } from '../../components/Skeletons';
 
 const categories = ['Convention', 'Compte rendu', 'Affiche', 'Photo', 'Rapport', 'Autre'];
 const tones = ['violet', 'blue', 'yellow', 'red'];
-const base = import.meta.env.VITE_API_URL;
+const base = (import.meta.env.VITE_API_URL || 'https://portail-ift.onrender.com/api');
 
 const sizeLabel = (n) =>
   n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' Ko' : (n / 1048576).toFixed(1) + ' Mo';
