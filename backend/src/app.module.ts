@@ -10,6 +10,7 @@ import { ConventionsModule } from './conventions/conventions.module';
 import { StatsModule } from './stats/stats.module';
 import { AssistantModule } from './assistant/assistant.module';
 import { DocumentsModule } from './documents/documents.module';
+import { FeedbackModule } from './feedback/feedback.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { DocumentsModule } from './documents/documents.module';
     StatsModule,
     AssistantModule,
     DocumentsModule,
+    FeedbackModule,
   ],
 })
 export class AppModule {}

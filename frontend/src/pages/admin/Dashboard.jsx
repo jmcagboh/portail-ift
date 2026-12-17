@@ -47,11 +47,13 @@ export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [activity, setActivity] = useState([]);
   const [pending, setPending] = useState(0);
+  const [newFeedback, setNewFeedback] = useState(0);
 
   useEffect(() => {
     api.get('/stats').then((res) => setStats(res.data));
     api.get('/stats/activity').then((res) => setActivity(res.data));
     api.get('/reports/pending').then((res) => setPending(res.data.length));
+    api.get('/feedback/summary').then((res) => setNewFeedback(res.data.newCount));
   }, []);
 
   if (!stats) {
@@ -86,6 +88,11 @@ export default function Dashboard() {
         </Link>
       )}
 
+      {newFeedback > 0 && (
+        <Link to='/admin/suggestions' className='dx-alert'>
+          <AlertCircle size={18} /> {newFeedback} plainte(s) ou suggestion(s) à traiter
+        </Link>
+      )}
       <div className='dx-grid'>
         <div className='dx-left'>
           <div className='dx-kpis'>

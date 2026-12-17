@@ -17,6 +17,7 @@ export default function Footer() {
           <Link to='/comptes-rendus'>Comptes rendus</Link>
           <Link to='/conventions'>Conventions</Link>
           <Link to='/archives'>Archives</Link>
+          <Link to='/suggestions'>Suggestions</Link>
         </nav>
         <p className='footer-credit'>
           © 2026 · Projet réalisé pour le Hackathon IFT, Les Pros de la Tech × Notion Fest.
