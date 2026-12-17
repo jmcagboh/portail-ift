@@ -5,9 +5,13 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  app.enableCors({ origin: ['http://localhost:5173'], credentials: true });
+  const origins = ['http://localhost:5173', 'https://portail-ift.vercel.app']
+    .concat((process.env.FRONTEND_URL || '').split(','))
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+  app.enableCors({ origin: origins, credentials: true });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.setGlobalPrefix('api');
-  await app.listen(process.env.PORT || 3000);
+  await app.listen(process.env.PORT || 3000, '0.0.0.0');
 }
 bootstrap();
