@@ -441,3 +441,17 @@ main { flex: 1; }
 .admin-shell .fb-type.complaint { background: rgba(248, 113, 113, .18); color: #fca5a5; }
 .admin-shell .fb-type.suggestion { background: rgba(96, 165, 250, .18); color: #93c5fd; }
 .admin-shell .seg, .admin-shell .fb-status { background: rgba(5, 13, 31, .7); border-color: var(--line); color: var(--ink); }
+/* ===== Menu burger de l espace de gestion ===== */
+.admin-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-menu { display: flex; flex-direction: column; flex: 1; gap: 22px; }
+.admin-burger { display: none; border: 1px solid var(--line); background: rgba(96, 165, 250, .12); color: var(--ink); width: 42px; height: 42px; border-radius: 12px; cursor: pointer; place-items: center; }
+@media (max-width: 900px) {
+  .admin-side { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; position: sticky; top: 0; z-index: 40; width: 100%; height: auto; padding: 10px 16px; background: rgba(5, 13, 31, .97); }
+  .admin-burger { display: grid; }
+  .admin-menu { display: none; flex: none; gap: 8px; padding: 12px 0 6px; max-height: calc(100vh - 76px); overflow-y: auto; }
+  .admin-side.open .admin-menu { display: flex; }
+  .admin-nav { display: grid; overflow: visible; width: 100%; order: 0; }
+  .admin-link { width: 100%; white-space: normal; }
+  .admin-side-bottom { margin: 6px 0 0; display: grid; border-top: 1px solid var(--line); padding-top: 8px; }
+  .admin-top { justify-content: flex-start; padding: 12px 0; }
+}

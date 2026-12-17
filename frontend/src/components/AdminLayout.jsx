@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Building2,
@@ -11,6 +12,8 @@ import {
   UserCog,
   LogOut,
   Globe,
+  Menu,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -34,38 +37,57 @@ const roleLabels = {
 
 export default function AdminLayout() {
   const { user, logout } = useAuth();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
   const visible = items.filter((i) => i.roles.includes(user.role));
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <div className='admin-shell'>
-      <aside className='admin-side'>
-        <Link to='/admin' className='admin-brand'>
-          <img src='/favicon.svg' alt='' className='brand-logo' />
-          <div>
-            <strong>IFT Hub</strong>
-            <span>Espace de gestion</span>
+      <aside className={'admin-side' + (open ? ' open' : '')}>
+        <div className='admin-bar'>
+          <Link to='/admin' className='admin-brand'>
+            <img src='/favicon.svg' alt='' className='brand-logo' />
+            <div>
+              <strong>IFT Hub</strong>
+              <span>Espace de gestion</span>
+            </div>
+          </Link>
+          <button
+            type='button'
+            className='admin-burger'
+            aria-label='Menu'
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+
+        <div className='admin-menu'>
+          <nav className='admin-nav'>
+            {visible.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) => 'admin-link' + (isActive ? ' active' : '')}
+                >
+                  <Icon size={18} /> {item.label}
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          <div className='admin-side-bottom'>
+            <Link to='/' className='admin-link'><Globe size={18} /> Voir le site public</Link>
+            <button className='admin-link' onClick={logout}><LogOut size={18} /> Déconnexion</button>
           </div>
-        </Link>
-
-        <nav className='admin-nav'>
-          {visible.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) => 'admin-link' + (isActive ? ' active' : '')}
-              >
-                <Icon size={18} /> {item.label}
-              </NavLink>
-            );
-          })}
-        </nav>
-
-        <div className='admin-side-bottom'>
-          <Link to='/' className='admin-link'><Globe size={18} /> Voir le site public</Link>
-          <button className='admin-link' onClick={logout}><LogOut size={18} /> Déconnexion</button>
         </div>
       </aside>
 
