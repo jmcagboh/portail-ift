@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CalendarDays, MapPin, Users, Search, Clock, UserPlus } from 'lucide-react';
 import api from '../../api/client';
+import { imageUrl } from '../../api/images';
 import Reveal from '../../components/Reveal';
 import SignupModal from '../../components/SignupModal';
+import DocPreview from '../../components/DocPreview';
 import { SkeletonGrid } from '../../components/Skeletons';
 import { useToast } from '../../components/Toast';
 
@@ -40,6 +42,7 @@ export default function Events() {
   const [query, setQuery] = useState('');
   const [community, setCommunity] = useState('all');
   const [signing, setSigning] = useState(null);
+  const [preview, setPreview] = useState(null);
 
   const load = () =>
     api.get('/events')
@@ -89,12 +92,29 @@ export default function Events() {
           return (
             <Reveal key={ev.id} delay={(i % 3) * 80}>
               <article className={`card event-card tone-${tones[i % tones.length]}`}>
-                <div className='card-bar' />
+                {ev.imageId ? (
+                  <button
+                    type='button'
+                    className='cover cover-bg'
+                    style={{ backgroundImage: `url(${imageUrl(ev.imageId)})` }}
+                    onClick={() => setPreview(ev)}
+                    aria-label={`Voir l’image de ${ev.title}`}
+                  >
+                    <span className='cover-top'>
+                      <span className='badge'>{ev.community?.name}</span>
+                      <span className='countdown'><Clock size={14} /> {countdown(ev.startsAt)}</span>
+                    </span>
+                  </button>
+                ) : (
+                  <div className='card-bar' />
+                )}
                 <div className='card-body'>
-                  <div className='badge-row'>
-                    <span className='badge'>{ev.community?.name}</span>
-                    <span className='countdown'><Clock size={14} /> {countdown(ev.startsAt)}</span>
-                  </div>
+                  {!ev.imageId && (
+                    <div className='badge-row'>
+                      <span className='badge'>{ev.community?.name}</span>
+                      <span className='countdown'><Clock size={14} /> {countdown(ev.startsAt)}</span>
+                    </div>
+                  )}
                   <h3>{ev.title}</h3>
                   <p className='muted'>{ev.description}</p>
                   <div className='meta'><CalendarDays size={16} /> {formatDate(ev.startsAt)}</div>
@@ -126,6 +146,14 @@ export default function Events() {
             toast.success('Inscription enregistrée, à bientôt !');
             load();
           }}
+        />
+      )}
+
+      {preview && (
+        <DocPreview
+          doc={{ title: preview.title, mimeType: 'image/webp' }}
+          src={imageUrl(preview.imageId)}
+          onClose={() => setPreview(null)}
         />
       )}
     </main>

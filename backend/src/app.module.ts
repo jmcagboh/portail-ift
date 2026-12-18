@@ -10,6 +10,7 @@ import { ConventionsModule } from './conventions/conventions.module';
 import { StatsModule } from './stats/stats.module';
 import { AssistantModule } from './assistant/assistant.module';
 import { DocumentsModule } from './documents/documents.module';
+import { ImagesModule } from './images/images.module';
 import { FeedbackModule } from './feedback/feedback.module';
 
 @Module({
@@ -25,6 +26,7 @@ import { FeedbackModule } from './feedback/feedback.module';
     StatsModule,
     AssistantModule,
     DocumentsModule,
+    ImagesModule,
     FeedbackModule,
   ],
 })

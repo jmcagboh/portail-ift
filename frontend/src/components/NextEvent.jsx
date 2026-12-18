@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, CalendarDays, ArrowRight } from 'lucide-react';
 import api from '../api/client';
+import { imageUrl } from '../api/images';
 
 const parts = (ms) => {
   const total = Math.max(0, Math.floor(ms / 1000));
@@ -43,8 +44,16 @@ export default function NextEvent() {
     { label: 'Secondes', value: t.seconds, tone: 'red' },
   ];
 
+  const background = event.imageId
+    ? {
+        backgroundImage: `linear-gradient(90deg, rgba(11, 27, 58, .96) 30%, rgba(11, 27, 58, .5)), url(${imageUrl(event.imageId)})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }
+    : undefined;
+
   return (
-    <section className='next-event'>
+    <section className='next-event' style={background}>
       <div>
         <span className='hero-tag'>Prochain événement</span>
         <h2>{event.title}</h2>

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
 import api from '../../api/client';
+import { imageUrl } from '../../api/images';
 import Reveal from '../../components/Reveal';
+import DocPreview from '../../components/DocPreview';
 import { SkeletonGrid } from '../../components/Skeletons';
 
 const tones = ['violet', 'blue', 'yellow', 'red'];
@@ -10,6 +12,7 @@ export default function Communities() {
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
+  const [preview, setPreview] = useState(null);
 
   useEffect(() => {
     api.get('/communities')
@@ -40,9 +43,15 @@ export default function Communities() {
         {filtered.map((c, i) => (
           <Reveal key={c.id} delay={(i % 3) * 80}>
             <article className={`card community-card tone-${tones[i % tones.length]}`}>
-              <div className='card-bar' />
+              {c.imageId ? (
+                <button type='button' className='cover cover-contain' onClick={() => setPreview(c)} aria-label={`Voir l’image de ${c.name}`}>
+                  <img src={imageUrl(c.imageId)} alt='' loading='lazy' />
+                </button>
+              ) : (
+                <div className='card-bar' />
+              )}
               <div className='card-body'>
-                <div className='avatar'>{c.name.charAt(0).toUpperCase()}</div>
+                {!c.imageId && <div className='avatar'>{c.name.charAt(0).toUpperCase()}</div>}
                 <h3>{c.name}</h3>
                 <p className='muted'>{c.description}</p>
                 <span className='badge'>{c._count?.events ?? 0} événement(s)</span>
@@ -51,6 +60,14 @@ export default function Communities() {
           </Reveal>
         ))}
       </div>
+
+      {preview && (
+        <DocPreview
+          doc={{ title: preview.name, mimeType: 'image/webp' }}
+          src={imageUrl(preview.imageId)}
+          onClose={() => setPreview(null)}
+        />
+      )}
     </main>
   );
 }

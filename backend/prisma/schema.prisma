@@ -49,6 +49,8 @@ model User {
 }
 
 model Community {
+  imageId String?
+  image   ImageAsset? @relation(fields: [imageId], references: [id])
   documents Document[]
   id           String   @id @default(uuid())
   name         String   @unique
@@ -64,6 +66,8 @@ model Community {
 }
 
 model Event {
+  imageId String?
+  image   ImageAsset? @relation(fields: [imageId], references: [id])
   registrationOpen Boolean @default(true)
   documents        Document[]
   id           String      @id @default(uuid())
@@ -186,4 +190,14 @@ model Feedback {
   adminNote    String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+model ImageAsset {
+  id          String      @id @default(uuid())
+  mimeType    String
+  size        Int
+  data        Bytes
+  createdAt   DateTime    @default(now())
+
+  communities Community[]
+  events      Event[]
 }

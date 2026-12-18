@@ -55,6 +55,7 @@ export class EventsService {
     communityId: string;
     capacity?: number;
     registrationOpen?: boolean;
+    imageId?: string;
   }) {
     return this.prisma.event.create({
       data: {
@@ -65,6 +66,7 @@ export class EventsService {
         communityId: data.communityId,
         capacity: data.capacity ? Number(data.capacity) : null,
         registrationOpen: data.registrationOpen !== false,
+        imageId: data.imageId || null,
         status: 'PUBLISHED',
       },
     });
